@@ -1,6 +1,6 @@
 # Restatify Base Theme - Wiki (DE)
 
-Stand: Version 1.0.1, getestet bis WordPress 6.9
+Stand: Version 1.0.5, getestet bis WordPress 6.9.
 
 Diese Seite ist als zentrale One-Page-Dokumentation für Installation, Entwicklung, Betrieb und Release des Themes gedacht.
 
@@ -9,10 +9,11 @@ Diese Seite ist als zentrale One-Page-Dokumentation für Installation, Entwicklu
 - Zweck und Architektur
 - Enthaltene Blöcke
 - Schnellstart Installation
-- Externe Installation (Release-ZIP)
+- Externe Installation mit Release-ZIP
 - Entwicklung lokal
 - Build und Assets
 - Block-Hintergründe und Variablen
+- Customizer und Footer-Struktur
 - Troubleshooting
 - Release-Workflow
 - Verlinkte Projektdokumente
@@ -21,14 +22,15 @@ Diese Seite ist als zentrale One-Page-Dokumentation für Installation, Entwicklu
 
 ## Zweck und Architektur
 
-Restatify Base ist ein Custom-WordPress-Theme mit Fokus auf Gutenberg/Site-Editor und einer eigenen Section-basierten Blockbibliothek.
+Restatify Base ist ein Custom-WordPress-Theme mit Fokus auf Gutenberg, Site Editor und einer eigenen section-basierten Blockbibliothek.
 
 Technische Eckpunkte:
 
-- Blockbasierte Architektur über `/src` (Quellen) und `/build` (kompilierte Assets)
+- Blockbasierte Architektur über `/src` für Quellen und `/build` für kompilierte Assets
 - Automatische Block-Registrierung über `inc/blocks.php`
-- Einheitliche Background/Layout-Steuerung über Shared-Controls
-- Theme-kompatible CSS-Variablen für Light/Dark und Sektionen
+- Einheitliche Background- und Layout-Steuerung über gemeinsame Block-Controls
+- Theme-kompatible CSS-Variablen für Light- und Dark-Mode sowie Oberflächen und Sektionen
+- Klare Trennung zwischen inhaltlicher Block-Entwicklung und deploybaren Build-Artefakten
 
 ---
 
@@ -48,6 +50,9 @@ Das Theme enthält aktuell:
 - Pricing
 - Contact
 - Clients
+- Oracle
+
+Der Oracle-Block ergänzt die Bibliothek um eine futuristische Wortpaar-Animation mit periodischem Logo-Overlay und erweiterten Layout-Optionen.
 
 ---
 
@@ -55,46 +60,69 @@ Das Theme enthält aktuell:
 
 ### Option A: Theme manuell installieren
 
-1. Theme als ZIP in WordPress hochladen
-2. Aktivieren unter Design > Themes
-3. Site-Editor öffnen und Restatify-Blöcke einsetzen
+1. Theme als ZIP in WordPress hochladen.
+2. Unter Design > Themes aktivieren.
+3. Site Editor öffnen und Restatify-Blöcke einsetzen.
 
 ### Option B: Theme-Ordner kopieren
 
-1. Theme in wp_restatify-base-theme kopieren
-2. Aktivieren
-3. Site-Editor verwenden
+1. Theme nach `wp-content/themes/wp_restatify-base-theme` kopieren.
+2. Theme aktivieren.
+3. Site Editor verwenden.
 
 ---
 
-## Externe Installation (Release-ZIP)
+## Externe Installation mit Release-ZIP
 
-Für externe Installationen bitte ein Release-ZIP mit kompilierten Assets verwenden.
+Für externe Installationen sollte ein Release-ZIP mit kompilierten Assets verwendet werden.
 
 ### ZIP erzeugen
 
-1. Im Theme-Ordner:
-   - `npm install`
+1. Im Theme-Ordner Abhängigkeiten installieren:
+
+```bash
+npm install
+```
+
 2. Paket bauen:
-   - `npm run package`
-3. Ergebnis liegt in:
-   - `/release/wp_restatify-base-theme-<version>.zip`
+
+```bash
+npm run package
+```
+
+3. Das Ergebnis liegt unter `release/wp_restatify-base-theme-<version>.zip`.
 
 Hinweis:
-- Für dieses Theme nicht auf ein reines Source-ZIP verlassen, da für Gutenberg die kompilierten `/build`-Assets benötigt werden.
+
+- Für dieses Theme nicht auf ein reines Source-ZIP verlassen, da für Gutenberg die kompilierten Assets aus `/build` benötigt werden.
 
 ---
 
 ## Entwicklung lokal
 
 1. Abhängigkeiten installieren:
-   - `npm install`
+
+```bash
+npm install
+```
+
 2. Entwicklung mit Watch:
-   - `npm run start`
-3. Produktionsbuild:
-   - `npm run build`
-4. Paket für Deployment:
-   - `npm run package`
+
+```bash
+npm run start
+```
+
+3. Produktionsbuild erzeugen:
+
+```bash
+npm run build
+```
+
+4. Paket für Deployment bauen:
+
+```bash
+npm run package
+```
 
 ---
 
@@ -102,12 +130,14 @@ Hinweis:
 
 Struktur:
 
-- `/src` enthält Block-Quellcode (JS/CSS/block.json)
+- `/src` enthält Block-Quellcode, Styles und Block-Metadaten
 - `/build` enthält kompilierte, deploybare Assets
-- `/inc/blocks.php` registriert Blöcke aus dem Build-Verzeichnis
+- `inc/blocks.php` registriert Blöcke aus dem Build-Verzeichnis
 
 Wichtig:
+
 - Ohne gültigen Build können Blöcke in externer Installation nicht korrekt geladen werden.
+- Änderungen unter `/src` sollten vor Tests außerhalb des lokalen Setups immer neu gebaut werden.
 
 ---
 
@@ -118,11 +148,29 @@ Das Theme injiziert Default-Hintergrundvariablen für Blöcke zur Laufzeit.
 Relevant:
 
 - Registrierung und Variablen-Handling in `inc/blocks.php`
-- Theme-Token in style.css (z. B. Farben und Oberflächen)
-- Shared Background/Layout-Logik in `src/shared/*`
+- Theme-Tokens in `style.css`, zum Beispiel Farben, Oberflächen und Zustände
+- Gemeinsame Background- und Layout-Logik in `src/shared/*`
 
 Empfehlung:
-- Für neue Blöcke denselben Variablen- und Naming-Standard beibehalten.
+
+- Für neue Blöcke denselben Variablen- und Naming-Standard beibehalten, damit sich die Blöcke konsistent in das Theme-System einfügen.
+
+---
+
+## Customizer und Footer-Struktur
+
+Die jüngeren Theme-Anpassungen haben die Footer-Konfiguration klarer gegliedert.
+
+Aufteilung:
+
+- Footer Core: wichtige Slogan-, Kontakt- und Basisangaben für die tägliche Pflege
+- Footer Expert Settings: optionale soziale Links, Trust-Badges, vCard und erweiterte Details
+
+Ziel dieser Struktur:
+
+- schnellere Pflege der wichtigsten Inhalte
+- weniger Unordnung im Customizer
+- bessere deutsche Beschriftungen und klarere Orientierung im Backend
 
 ---
 
@@ -133,7 +181,7 @@ Empfehlung:
 Prüfen:
 
 - Theme aktiv?
-- Build vorhanden (`/build/*/block.json`)?
+- Build vorhanden unter `/build/*/block.json`?
 - Nach Änderungen `npm run build` ausgeführt?
 
 ### Styles fehlen im Frontend
@@ -141,40 +189,52 @@ Prüfen:
 Prüfen:
 
 - Kompilierte Assets in `/build` aktuell?
-- Block korrekt registriert in `inc/blocks.php`?
+- Block korrekt in `inc/blocks.php` registriert?
 
-### Hintergrundbild/Overlay verhält sich unerwartet
+### Hintergrundbild oder Overlay verhält sich unerwartet
 
 Prüfen:
 
-- Block-Attribute für Background/Overlay gesetzt?
-- CSS-Variablen in Theme-Styles verfügbar?
-- Theme-Modus (light/dark) korrekt gesetzt?
+- Block-Attribute für Background und Overlay gesetzt?
+- CSS-Variablen in den Theme-Styles verfügbar?
+- Theme-Modus light oder dark korrekt gesetzt?
 
 ### Externe Installation zeigt Fehler
 
 Prüfen:
 
 - Wurde ein Release-ZIP aus `npm run package` verwendet?
-- Nicht versehentlich Source-ZIP ohne Build genutzt?
+- Wurde nicht versehentlich ein Source-ZIP ohne Build genutzt?
 
 ---
 
 ## Release-Workflow
 
-1. Versionen aktualisieren:
-   - style.css
-   - package.json
-   - readme.txt
-   - optional README.de.md
-2. Changelog pflegen
+1. Versionsstände aktualisieren:
+	- `style.css`
+	- `package.json`
+	- `readme.txt`
+	- optional `README.de.md`
+2. Changelog pflegen.
 3. Produktionsbuild validieren:
-   - `npm run build`
+
+```bash
+npm run build
+```
+
 4. Release-ZIP erzeugen:
-   - `npm run package`
-5. Smoke-Test in externer WP-Testinstanz
-6. Commit + Tag + Push
-7. GitHub Release Notes ergänzen
+
+```bash
+npm run package
+```
+
+5. Smoke-Test in externer WordPress-Testinstanz durchführen.
+6. Commit, Tag und Push ausführen.
+7. GitHub Release Notes ergänzen.
+
+Aktuelle release-spezifische Zusammenfassung:
+
+- [Release 1.0.5](Release-1.0.5)
 
 ---
 
@@ -183,7 +243,4 @@ Prüfen:
 - EN Readme
 - DE Readme
 - Release-Tags in GitHub
-- Packaging-Skript:
-  - `scripts/create-release-zip.ps1`
-
-Wenn du willst, mache ich dir daraus noch eine zweite, kürzere Public-Wiki-Version (max. 120 Zeilen) für Endnutzer und behalte diese hier als interne Team-Doku.
+- Packaging-Skript `scripts/create-release-zip.ps1`
