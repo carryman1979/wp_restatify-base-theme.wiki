@@ -1,6 +1,6 @@
 # Restatify Base Theme - Wiki (DE)
 
-Stand: Version 1.0.6, getestet bis WordPress 6.9.
+Stand: Version 1.0.9, getestet bis WordPress 6.9.
 
 Diese Seite ist als zentrale One-Page-Dokumentation für Installation, Entwicklung, Betrieb und Release des Themes gedacht.
 
@@ -51,8 +51,10 @@ Das Theme enthält aktuell:
 - Contact
 - Clients
 - Oracle
+- Timer
 
-Der Oracle-Block ergänzt die Bibliothek um eine futuristische Wortpaar-Animation mit periodischem Logo-Overlay und erweiterten Layout-Optionen.
+Der Oracle-Block ergaenzt die Bibliothek um eine futuristische Wortpaar-Animation mit periodischem Logo-Overlay und erweiterten Layout-Optionen.
+Der Timer-Block ergaenzt die Bibliothek um einen zielzeitpunktbasierten Countdown mit kalendergenauer Anzeige (Jahre bis Sekunden).
 
 ---
 
@@ -218,14 +220,6 @@ Prüfen:
 2. Changelog pflegen.
 3. Produktionsbuild validieren:
 
----
-
-## Letzte Aenderungen (1.0.6)
-
-- LightStart-Wartungsvorlage schaltet jetzt korrekt zwischen Minimal- und Voll-Theme-Chrome.
-- Doppelte Head-/Localize-Ausgaben in Block-Themes bei deaktivierter Wartung wurden entfernt.
-- Wartungsbezogene Rechtsseiten/Fallbacks wurden in Theme und Doku vereinheitlicht.
-- Release- und Wiki-Dokumentation fuer den Wartungs-Workflow wurde erweitert.
 ```bash
 npm run build
 ```
@@ -236,12 +230,38 @@ npm run build
 npm run package
 ```
 
-5. Smoke-Test in externer WordPress-Testinstanz durchführen.
-6. Commit, Tag und Push ausführen.
-7. GitHub Release Notes ergänzen.
+5. Smoke-Test in externer WordPress-Testinstanz durchfuehren.
+6. Commit, Tag und Push ausfuehren.
+7. GitHub Release Notes ergaenzen.
+
+---
+
+## Letzte Aenderungen (1.0.9)
+
+- Platzhalter-Quadrate bei Symbolen fuer anonyme Nutzer behoben.
+- Cache-Busting-Versionen fuer Icon-Stylesheets (`mobirise2.css`, `icon54-v2/style.css`, `socicon/css/styles.css`) ergaenzt.
+- Tippfehler im IconsMind-EOT-Fontpfad korrigiert (`icons-mind.eot`).
+
+## Letzte Aenderungen (1.0.7)
+
+- Neuer Timer-Block mit Date-Time-Picker fuer den Zielzeitpunkt.
+- Kalendergenaue Differenzlogik fuer Jahre/Monate/Tage/Stunden/Minuten/Sekunden.
+- Automatische Einheiten-Sichtbarkeit mit Reflow-Animation beim Wegfall einer fuehrenden Einheit.
+- Singular-/Plural-Labels je Einheit in Deutsch ergaenzt.
+- Verbesserte Lesbarkeit des Timer-Blocks im Block-Editor (Designer) bei dunklen Hintergruenden.
+
+## Letzte Aenderungen (1.0.6)
+
+- LightStart-Wartungsvorlage schaltet jetzt korrekt zwischen Minimal- und Voll-Theme-Chrome.
+- Doppelte Head-/Localize-Ausgaben in Block-Themes bei deaktivierter Wartung wurden entfernt.
+- Wartungsbezogene Rechtsseiten/Fallbacks wurden in Theme und Doku vereinheitlicht.
+- Release- und Wiki-Dokumentation fuer den Wartungs-Workflow wurde erweitert.
 
 Aktuelle release-spezifische Zusammenfassung:
 
+- [Release 1.0.9](Release-1.0.9)
+- [Release 1.0.7](Release-1.0.7)
+- [Release 1.0.6](Release-1.0.6)
 - [Release 1.0.5](Release-1.0.5)
 
 ---
