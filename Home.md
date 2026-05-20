@@ -1,6 +1,6 @@
 # Restatify Base Theme - Wiki (DE)
 
-Stand: Version 1.0.9, getestet bis WordPress 6.9.
+Stand: Version 1.0.13, getestet bis WordPress 6.9.
 
 Diese Seite ist als zentrale One-Page-Dokumentation für Installation, Entwicklung, Betrieb und Release des Themes gedacht.
 
@@ -22,11 +22,15 @@ Diese Seite ist als zentrale One-Page-Dokumentation für Installation, Entwicklu
 
 ## Zweck und Architektur
 
-Restatify Base ist ein Custom-WordPress-Theme mit Fokus auf Gutenberg, Site Editor und einer eigenen section-basierten Blockbibliothek.
+Restatify Base ist ein Custom-WordPress-Theme mit Fokus auf Gutenberg und Site Editor. Die redaktionelle Basis nutzt Standard-WordPress-Mechanismen (Core-Blocks, Patterns, Templates/Template Parts, theme.json) und wird fuer Spezialfaelle durch eigene Blocks ergaenzt.
 
 Technische Eckpunkte:
 
 - Blockbasierte Architektur über `/src` für Quellen und `/build` für kompilierte Assets
+- Core-Block-first-Ansatz fuer typische Seiten- und Blog-Inhalte
+- Wiederverwendbare Block-Patterns fuer standardisierte Sektionen im Restatify-Stil
+- Template- und Template-Part-Struktur fuer Blog- und Seitentypen
+- Globale Designsteuerung ueber `theme.json` (Farben, Typografie, Spacing, Tokens)
 - Automatische Block-Registrierung über `inc/blocks.php`
 - Einheitliche Background- und Layout-Steuerung über gemeinsame Block-Controls
 - Theme-kompatible CSS-Variablen für Light- und Dark-Mode sowie Oberflächen und Sektionen
@@ -236,6 +240,37 @@ npm run package
 
 ---
 
+## Letzte Aenderungen (1.0.12)
+
+- Neue Pattern-Kategorie `Restatify Blog` fuer editorseitige Blog-Layouts hinzugefuegt.
+- Neue Blog-Starter-Patterns auf Core-Block-Basis ergaenzt: Blog Hero, Blog Post Grid und Related Posts.
+- Einheitliches Query-Loop-Card-System im Restatify-Stil fuer Bloglisten und Related-Posts integriert.
+- Theme-/Readme-/Wiki-Beschreibungen klar auf den Standard-WordPress-Ansatz ausgerichtet (Core-Blocks, Patterns, Templates, theme.json).
+
+## Letzte Aenderungen (1.0.13)
+
+- Finale Konsolidierung unveroeffentlichter lokaler Zwischenstaende seit 1.0.12.
+- Release-Artefakte oberhalb der letzten GitHub-Release-Version lokal bereinigt.
+- Release- und Wiki-Dokumentation fuer den finalen 1.0.13-Stand synchronisiert.
+- Packaging-Workflow fuer reproduzierbare finale Release-Builds verifiziert.
+
+## Letzte Aenderungen (1.0.11)
+
+- Header-Hauptnavigation auf zuweisbares WordPress-Menue umgestellt (`primary_menu`) statt automatischer Top-Level-Seitenliste.
+- Neue Menueposition `Header Hauptmenue` in den Theme-Menuepositionen registriert.
+- Admin-Hinweis integriert, falls fuer `Header Hauptmenue` noch kein Menue zugewiesen ist.
+- Navigation-Walker auf `Walker_Nav_Menu` migriert, damit Menueeintraege, aktive Zustande und Dropdowns robust verarbeitet werden.
+- Contact-Block erweitert um flexible Detailelemente mit Modus Text/Link/Button, inkl. Reihenfolge und Legacy-Migration.
+- Oracle-Block verbessert mit dynamischer Wortgroessen-Anpassung und Resize-Reflow fuer lange Begriffe.
+
+## Letzte Aenderungen (1.0.10)
+
+- Metrics-Block: Fullscreen- und Parallax-Modus im Frontend stabilisiert.
+- Neue konfigurierbare Zahlenanimation im Metrics-Block: kein Effekt oder Count-Up.
+- Count-Up-Dauer konfigurierbar (Default 1500 ms).
+- Count-Up startet nur einmal und erst wenn alle Zahlen gleichzeitig sichtbar sind.
+- Konsistente Release-Versionierung auf 1.0.10 inklusive neuem ZIP-Artefakt.
+
 ## Letzte Aenderungen (1.0.9)
 
 - Platzhalter-Quadrate bei Symbolen fuer anonyme Nutzer behoben.
@@ -259,6 +294,9 @@ npm run package
 
 Aktuelle release-spezifische Zusammenfassung:
 
+- [Release 1.0.12](Release-1.0.12)
+- [Release 1.0.11](Release-1.0.11)
+- [Release 1.0.10](Release-1.0.10)
 - [Release 1.0.9](Release-1.0.9)
 - [Release 1.0.7](Release-1.0.7)
 - [Release 1.0.6](Release-1.0.6)
