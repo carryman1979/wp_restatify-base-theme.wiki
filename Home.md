@@ -1,6 +1,9 @@
 # Restatify Base Theme - Wiki (DE)
 
-Stand: Version 1.1.0, getestet bis WordPress 7.0.
+Stand: Version 1.2.2, getestet bis WordPress 6.9; PHP 8.0+.
+
+Shared-Abhaengigkeit: exakt `1.1.0`. Das Theme installiert den enthaltenen
+PHP-Payload auch ohne aktive Plugins als versioniertes Shared-Paket.
 
 Diese Seite ist als zentrale One-Page-Dokumentation für Installation, Entwicklung, Betrieb und Release des Themes gedacht.
 
@@ -13,6 +16,7 @@ Diese Seite ist als zentrale One-Page-Dokumentation für Installation, Entwicklu
 - Entwicklung lokal
 - Build und Assets
 - Block-Hintergründe und Variablen
+- YouTube-Hintergründe und Video-Ladebild
 - Customizer und Footer-Struktur
 - Troubleshooting
 - Release-Workflow
@@ -35,6 +39,47 @@ Technische Eckpunkte:
 - Einheitliche Background- und Layout-Steuerung über gemeinsame Block-Controls
 - Theme-kompatible CSS-Variablen für Light- und Dark-Mode sowie Oberflächen und Sektionen
 - Klare Trennung zwischen inhaltlicher Block-Entwicklung und deploybaren Build-Artefakten
+
+## YouTube-Hintergruende ab 1.2.1
+
+Die gemeinsame Hintergrundsteuerung aller 14 Custom-Sektionsbloecke bietet
+**Image** oder **YouTube video**. Die Attribute `backgroundMediaType`
+(Standard `image`) und `backgroundVideoUrl` werden zentral im Editor und in
+der serverseitigen Blockregistrierung ergaenzt. Bestehende Bildbloecke behalten
+ihre gespeicherte Ausgabe. Videoausgabe speichert nur eine validierte Video-ID,
+kein iframe und keine externe URL. Der Editor zeigt eine statische lokale
+Vorschau ohne YouTube-Verbindung.
+
+Auf der Website laden Videos erst nach Zustimmung im Cookie-Banner und beim
+Eintritt in den sichtbaren Bereich. Sie laufen stumm in Schleife und besitzen
+eine Pause-/Abspielen-Schaltflaeche. Widerruf entfernt den Player. Besucher mit
+reduzierter Bewegung sehen den Theme-Hintergrund statt Video und Parallax.
+YouTube muss das Einbetten erlauben; Autoplay ist browserabhaengig. Cookie-Banner
+und Datenschutzerklaerung muessen YouTube abdecken.
+
+## Video-Ladebild ab 1.2.2
+
+Im Video-Modus kann unter **Background & layout > Video loading image** ein Bild
+aus der Mediathek ausgewaehlt, ersetzt oder entfernt werden. Das optionale
+Attribut `backgroundVideoPosterUrl` hat als Standard den leeren String. Das
+Ladebild ist bereits vor Cookie-Zustimmung sichtbar und bleibt ueber dem Video,
+bis der Player `is-playing` meldet. Es bleibt ausserdem bei Fehlern und fuer
+reduzierte Bewegung sichtbar; das vorhandene Farboverlay gilt weiterhin.
+
+Im Editor wird dieselbe lokale Bildvorschau angezeigt. Ohne eigenes Ladebild
+bleibt die bisherige Videoausgabe erhalten. Der separate Image-Modus und dessen
+gespeicherte Bildauswahl werden nicht veraendert. Das Ladebild benoetigt keine
+YouTube-Anfrage.
+
+Manuelle Integrationstests:
+
+- Bild-/Videomodus wechseln und speichern; bestehende Bildbloecke muessen ohne
+  Validierungsfehler erhalten bleiben.
+- Vor Zustimmung beziehungsweise bei Widerruf darf kein YouTube-Player laufen;
+  nach Zustimmung Playerstart, Pause/Abspielen und Offscreen-Pause pruefen.
+- Ladebild auswaehlen, ersetzen und entfernen; speichern und erneut oeffnen.
+  Vor Zustimmung und im Editor dasselbe Bild sowie Overlay pruefen.
+- Ladebild bei Videostart, Playerfehler und reduzierter Bewegung pruefen.
 
 ---
 
@@ -303,6 +348,7 @@ npm run package
 
 Aktuelle release-spezifische Zusammenfassung:
 
+- [Release 1.2.2](Release-1.2.2)
 - [Release 1.0.12](Release-1.0.12)
 - [Release 1.0.11](Release-1.0.11)
 - [Release 1.0.10](Release-1.0.10)
