@@ -222,6 +222,9 @@ npm run package
 
 ## Build und Assets
 
+Dependency-Wartung und verbleibende Upstream-Grenzen:
+[Dependency-Hardening](Dependency-Hardening) (2026-11-04, PR #46).
+
 Struktur:
 
 - `/src` enthält Block-Quellcode, Styles und Block-Metadaten
